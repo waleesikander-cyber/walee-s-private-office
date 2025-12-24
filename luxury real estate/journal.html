@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Journal | Walee Sikander Private Office</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=Inter:wght@200;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root { --gold: #c5a059; --charcoal: #0a0a0a; --stone: #f2ede4; }
+        body { background-color: var(--charcoal); color: #f5f5f0; font-family: 'Inter', sans-serif; overflow-x: hidden; margin: 0; }
+        .serif { font-family: 'Cormorant Garamond', serif; }
+        
+        .noise { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: url('https://grainy-gradients.vercel.app/noise.svg'); opacity: 0.03; pointer-events: none; z-index: 50; }
+        #aura { position: fixed; width: 600px; height: 600px; background: radial-gradient(circle, rgba(197, 160, 89, 0.06) 0%, rgba(0,0,0,0) 70%); border-radius: 50%; pointer-events: none; z-index: 1; filter: blur(80px); }
+
+        .reveal-text { opacity: 0; transform: translateY(30px); filter: blur(10px); }
+        
+        /* Layout Types */
+        .img-wide { aspect-ratio: 21/9; width: 100%; object-fit: cover; }
+        .img-tall { aspect-ratio: 2/3; width: 100%; object-fit: cover; }
+        .img-standard { aspect-ratio: 16/9; width: 100%; object-fit: cover; }
+
+        .journal-card { transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1); cursor: pointer; }
+        .img-cont { overflow: hidden; background: #111; position: relative; }
+        .img-cont img { transition: transform 1.5s ease; opacity: 0.7; }
+        .journal-card:hover img { transform: scale(1.05); opacity: 1; }
+        
+        /* Modal Style */
+        #story-modal { position: fixed; inset: 0; background: var(--charcoal); z-index: 200; display: none; opacity: 0; overflow-y: auto; }
+        .modal-content { max-width: 800px; margin: 100px auto; padding: 40px 20px; }
+
+        #cursor { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; position: fixed; pointer-events: none; z-index: 999; mix-blend-mode: difference; }
+    </style>
+</head>
+<body>
+
+    <div class="noise"></div>
+    <div id="aura"></div>
+    <div id="cursor"></div>
+
+    <!-- Modal -->
+    <div id="story-modal">
+        <div class="fixed top-10 right-10 z-[210]">
+            <button id="close-modal" class="text-gold uppercase tracking-[0.4em] text-[10px] border border-gold/30 px-6 py-3 hover:bg-gold hover:text-black transition-all">Close Entry ×</button>
+        </div>
+        <div class="modal-content">
+            <p id="modal-category" class="text-gold uppercase tracking-[0.6em] text-[10px] mb-8 text-center"></p>
+            <h1 id="modal-title" class="text-5xl md:text-7xl serif italic text-center leading-tight mb-16"></h1>
+            <div id="modal-body" class="text-gray-400 font-light leading-loose text-xl space-y-8 italic text-center"></div>
+        </div>
+    </div>
+
+    <!-- Nav -->
+    <nav class="fixed top-0 w-full z-50 flex justify-between items-center p-8 md:p-12 mix-blend-difference">
+        <a href="index.html" class="text-[10px] tracking-[0.4em] uppercase border-b border-white/20 pb-1 hover:border-white transition-all text-white font-bold">← Return</a>
+        <div class="text-xl tracking-[0.4em] font-light uppercase text-white">Walee Sikander</div>
+    </nav>
+
+    <header class="pt-48 pb-20 px-6 md:px-20 max-w-7xl mx-auto text-center">
+        <p class="text-gold uppercase tracking-[0.6em] text-[10px] mb-8 reveal-text">Intellectual Capital</p>
+        <h1 class="text-7xl md:text-[11rem] serif italic leading-none reveal-text">The Journal.</h1>
+    </header>
+
+    <!-- ASYMMETRICAL EDITORIAL GRID -->
+    <section class="pb-40 px-6 md:px-20 max-w-7xl mx-auto">
+        
+        <!-- Story 1: MASSIVE FEATURE (Cinematic Widescreen) -->
+        <article class="journal-card reveal-text group mb-40" onclick="openStory('story1')">
+            <div class="img-cont mb-12">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2000" class="img-wide">
+            </div>
+            <div class="max-w-3xl">
+                <p class="text-gold text-[10px] uppercase tracking-widest mb-4">Strategy • Dec 2025</p>
+                <h2 class="text-5xl md:text-8xl serif italic leading-none mb-8">The Architecture of Silence.</h2>
+                <p class="text-gray-500 font-light leading-loose text-xl italic">Exploring the rise of the 'Invisible Estate' and why privacy is the ultimate modern currency. <span class="text-gold border-b border-gold ml-4">Read Narrative →</span></p>
+            </div>
+        </article>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-20 items-start">
+            
+            <!-- Story 2: TALL PORTRAIT (Left Aligned) -->
+            <article class="md:col-span-5 journal-card reveal-text group" onclick="openStory('story2')">
+                <div class="img-cont mb-8">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200" class="img-tall">
+                </div>
+                <p class="text-gold text-[10px] uppercase tracking-widest mb-4">Investment • Nov 2025</p>
+                <h2 class="text-4xl md:text-5xl serif italic mb-6">Real Estate as Art.</h2>
+                <span class="text-[10px] uppercase tracking-[0.4em] border-b border-gold/40 pb-2 group-hover:border-gold transition-all">Read Narrative →</span>
+            </article>
+
+            <!-- Story 3: STAGGERED HORIZONTAL (Right Aligned) -->
+            <article class="md:col-span-7 journal-card reveal-text group md:mt-64" onclick="openStory('story3')">
+                <div class="img-cont mb-8">
+                    <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=1200" class="img-standard">
+                </div>
+                <p class="text-gold text-[10px] uppercase tracking-widest mb-4">Heritage • Oct 2025</p>
+                <h2 class="text-4xl md:text-5xl serif italic mb-6">The Modern Curator.</h2>
+                <p class="text-gray-500 font-light leading-relaxed mb-8">Managing intergenerational estates with absolute family anonymity.</p>
+                <span class="text-[10px] uppercase tracking-[0.4em] border-b border-gold/40 pb-2 group-hover:border-gold transition-all">Read Narrative →</span>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-40 bg-[#f2ede4] text-black text-center">
+        <h2 class="text-6xl md:text-9xl serif italic mb-8 reveal-text">Acquire.</h2>
+        <a href="mailto:waleesikander@" id="magnetic-btn" class="inline-block px-16 py-6 bg-[#1a1a1a] text-white uppercase tracking-widest text-[10px] hover:bg-gold transition-all duration-700">Connect to Office</a>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        const stories = {
+            story1: {
+                category: "Strategy • Dec 2025",
+                title: "The Architecture of Silence",
+                body: "<p>Privacy is no longer a feature; it is the ultimate currency. In a world where every location is tagged and every facade is photographed, our clients are seeking the 'Invisible Estate.'</p><p>These are properties designed with psychological security in mind—landscapes that mask the scale of the home from the road, and interiors that utilize sound-dampening materials to create a vacuum of peace.</p>"
+            },
+            story2: {
+                category: "Investment • Nov 2025",
+                title: "Real Estate as High Art",
+                body: "<p>When you acquire a masterpiece by Picasso, you are not buying canvas and oil; you are buying a slice of human history. The same is true for architectural rarities.</p><p>A 19th-century facade in London or a sanctuary in the canyons of LA are finite assets. Irreplaceable heritage is a hedge against time.</p>"
+            },
+            story3: {
+                category: "Heritage • Oct 2025",
+                title: "The Modern Curator",
+                body: "<p>Discretion is not just a policy; it is a foundation. We manage the transition of global assets between generations while maintaining absolute family anonymity.</p><p>A Private Office is a shield. Our task is to ensure the legacy of the home remains as quiet as the day it was built.</p>"
+            }
+        };
+
+        function openStory(id) {
+            const data = stories[id];
+            document.getElementById('modal-category').innerText = data.category;
+            document.getElementById('modal-title').innerText = data.title;
+            document.getElementById('modal-body').innerHTML = data.body;
+            const modal = document.getElementById('story-modal');
+            modal.style.display = 'block';
+            gsap.to(modal, { opacity: 1, duration: 0.6 });
+            document.body.style.overflow = 'hidden';
+        }
+
+        document.getElementById('close-modal').addEventListener('click', () => {
+            gsap.to('#story-modal', { opacity: 0, duration: 0.4, onComplete: () => {
+                document.getElementById('story-modal').style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }});
+        });
+
+        // Aura Light
+        const aura = document.getElementById('aura');
+        window.addEventListener('scroll', () => {
+            const scrollPercent = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+            gsap.to(aura, { y: scrollPercent * 400, x: Math.sin(scrollPercent * 8) * 80, duration: 2 });
+        });
+
+        // Cursor
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', e => { gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.1 }); });
+        
+        // Reveal Animations
+        gsap.utils.toArray(".reveal-text").forEach(t => {
+            gsap.to(t, { scrollTrigger: { trigger: t, start: "top 90%" }, opacity: 1, y: 0, filter: "blur(0px)", duration: 1.5, ease: "power3.out" });
+        });
+
+        // Magnetic Button
+        const btn = document.getElementById('magnetic-btn');
+        btn.addEventListener('mousemove', (e) => {
+            const rect = btn.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            gsap.to(btn, { x: x * 0.3, y: y * 0.3, duration: 0.3 });
+        });
+        btn.addEventListener('mouseleave', () => gsap.to(btn, { x: 0, y: 0, duration: 0.5 }));
+    </script>
+</body>
+</html>
